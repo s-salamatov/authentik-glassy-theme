@@ -59,6 +59,9 @@
     --ak-color-focus: rgba(102, 126, 234, 0.5);
     --ak-color-focus-glass: rgba(102, 126, 234, 0.7);
     --ak-color-focus-strong: rgba(102, 126, 234, 0.8);
+    --ak-focus-outline: 2px solid var(--ak-color-focus-strong);
+    --ak-focus-outline-offset: 3px;
+    --ak-focus-ring-shadow: 0 0 0 4px var(--ak-color-focus);
     --ak-color-info: var(--ak-color-link);
     --ak-color-success: oklab(0.6488 -0.1066 0.0846);
     --ak-color-success-glass: rgba(40, 167, 69, 0.25);
@@ -1054,6 +1057,100 @@ ak-loading-overlay {
     box-shadow: var(--ak-input-shadow) !important;
 }
 
+/* Keyboard focus affordances for login and user settings controls */
+:host(ak-stage-identification) .pf-c-button:focus-visible,
+:host(ak-stage-identification) button:focus-visible,
+:host(ak-stage-identification) a:focus-visible,
+:host(ak-stage-password) .pf-c-button:focus-visible,
+:host(ak-stage-password) button:focus-visible,
+:host(ak-stage-password) a:focus-visible,
+:host(ak-stage-user-login) .pf-c-button:focus-visible,
+:host(ak-stage-user-login) button:focus-visible,
+:host(ak-stage-user-login) a:focus-visible,
+:host(ak-stage-consent) .pf-c-button:focus-visible,
+:host(ak-stage-consent) button:focus-visible,
+:host(ak-stage-consent) a:focus-visible,
+:host(ak-stage-authenticator-validate) .pf-c-button:focus-visible,
+:host(ak-stage-authenticator-validate) button:focus-visible,
+:host(ak-stage-authenticator-validate-code) .pf-c-button:focus-visible,
+:host(ak-stage-authenticator-validate-code) button:focus-visible,
+:host(ak-stage-authenticator-totp) .pf-c-button:focus-visible,
+:host(ak-stage-authenticator-totp) button:focus-visible,
+:host(ak-stage-authenticator-validate-duo) .pf-c-button:focus-visible,
+:host(ak-stage-authenticator-validate-duo) button:focus-visible,
+:host(ak-stage-authenticator-validate-webauthn) .pf-c-button:focus-visible,
+:host(ak-stage-authenticator-validate-webauthn) button:focus-visible,
+:host(ak-stage-authenticator-webauthn) .pf-c-button:focus-visible,
+:host(ak-stage-authenticator-webauthn) button:focus-visible,
+:host(ak-stage-authenticator-static) .pf-c-button:focus-visible,
+:host(ak-stage-authenticator-static) button:focus-visible,
+:host(ak-flow-executor) .pf-c-button:focus-visible,
+:host(ak-flow-executor) button:focus-visible,
+:host(ak-flow-executor) a:focus-visible,
+:host(ak-form-element-horizontal) .pf-c-button:focus-visible,
+:host(ak-form-element-horizontal) button:focus-visible,
+:host(ak-form-element-horizontal) a:focus-visible,
+:host(ak-user-stage-prompt) .pf-c-button:focus-visible,
+:host(ak-user-stage-prompt) button:focus-visible,
+:host(ak-user-stage-prompt) a:focus-visible,
+:host(ak-stage-prompt) .pf-c-button:focus-visible,
+:host(ak-stage-prompt) button:focus-visible,
+:host(ak-stage-prompt) a:focus-visible,
+:host(ak-user-settings) .pf-c-button:focus-visible,
+:host(ak-user-settings) button:focus-visible,
+:host(ak-user-settings) a:focus-visible,
+:host(ak-user-settings-flow-executor) .pf-c-button:focus-visible,
+:host(ak-user-settings-flow-executor) button:focus-visible,
+:host(ak-user-settings-flow-executor) a:focus-visible,
+:host(ak-user-settings-password) .pf-c-button:focus-visible,
+:host(ak-user-settings-password) button:focus-visible,
+:host(ak-user-settings-password) a:focus-visible,
+:host(ak-user-settings-source-oauth) .pf-c-button:focus-visible,
+:host(ak-user-settings-source-oauth) button:focus-visible,
+:host(ak-user-settings-source-oauth) a:focus-visible,
+.pf-c-check__input:focus-visible,
+.pf-c-switch__input:focus-visible,
+.pf-c-login input[type="checkbox"]:focus-visible,
+:host(.pf-c-login) input[type="checkbox"]:focus-visible,
+:host(.pf-c-login) input[id*="authentik-remember-me"]:focus-visible,
+:host(.pf-c-login) input[name*="remember"]:focus-visible,
+.pf-c-login__main-footer-band a:focus-visible,
+.pf-c-login__main-footer-links-item-link:focus-visible,
+.pf-c-login__main-footer-links-item button:focus-visible {
+    outline: var(--ak-focus-outline) !important;
+    outline-offset: var(--ak-focus-outline-offset) !important;
+}
+
+:host(ak-stage-identification) .pf-c-form-control:focus-visible,
+:host(ak-stage-identification) input:not([type="checkbox"]):focus-visible,
+:host(ak-stage-password) .pf-c-form-control:focus-visible,
+:host(ak-stage-password) input:not([type="checkbox"]):focus-visible,
+:host(ak-flow-executor) .pf-c-form-control:focus-visible,
+:host(ak-stage-authenticator-validate) .pf-c-form-control:focus-visible,
+:host(ak-stage-authenticator-validate) input:not([type="checkbox"]):focus-visible,
+:host(ak-stage-authenticator-validate-code) .pf-c-form-control:focus-visible,
+:host(ak-stage-authenticator-validate-code) input:not([type="checkbox"]):focus-visible,
+:host(ak-stage-authenticator-totp) .pf-c-form-control:focus-visible,
+:host(ak-stage-authenticator-totp) input:not([type="checkbox"]):focus-visible,
+:host(ak-stage-authenticator-webauthn) .pf-c-form-control:focus-visible,
+:host(ak-stage-authenticator-webauthn) input:not([type="checkbox"]):focus-visible,
+:host(ak-user-settings) .pf-c-form-control:focus-visible,
+:host(ak-user-settings-flow-executor) .pf-c-form-control:focus-visible,
+:host(ak-user-settings-password) .pf-c-form-control:focus-visible,
+:host(ak-form-element-horizontal) .pf-c-form-control:focus-visible,
+:host(ak-form-element-horizontal) input:focus-visible,
+:host(ak-form-element-horizontal) select:focus-visible,
+:host(ak-user-stage-prompt) .pf-c-form-control:focus-visible,
+:host(ak-user-stage-prompt) input:focus-visible,
+:host(ak-user-stage-prompt) select:focus-visible,
+:host(ak-stage-prompt) .pf-c-form-control:focus-visible,
+:host(ak-stage-prompt) input:focus-visible,
+:host(ak-stage-prompt) select:focus-visible {
+    outline: var(--ak-focus-outline) !important;
+    outline-offset: 2px !important;
+    box-shadow: var(--ak-input-shadow), var(--ak-focus-ring-shadow) !important;
+}
+
 /* Primary Button Login - Shadow DOM targeted */
 :host(ak-stage-identification) .pf-c-button.pf-m-primary,
 :host(ak-stage-password) .pf-c-button.pf-m-primary,
@@ -1321,6 +1418,11 @@ ak-loading-overlay {
     background: rgba(255, 255, 255, 0.08) !important;
 }
 
+.pf-c-tabs.pf-m-vertical .pf-c-tabs__link:focus-visible {
+    outline: var(--ak-focus-outline) !important;
+    outline-offset: 2px !important;
+}
+
 .pf-c-tabs.pf-m-vertical .pf-c-tabs__item.pf-m-current .pf-c-tabs__link {
     color: white !important;
     background: rgba(255, 255, 255, 0.12) !important;
@@ -1574,6 +1676,49 @@ ak-loading-overlay {
 :host(ak-interface-user) .pf-c-page__header-tools-item a.pf-c-button.pf-m-secondary:focus,
 :host(ak-interface-user-presentation) .pf-c-page__header-tools-item a.pf-c-button.pf-m-secondary:focus {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Keyboard focus affordances for the user dashboard */
+:host(ak-interface-user) a:focus-visible,
+:host(ak-interface-user) button:focus-visible,
+:host(ak-interface-user) .pf-c-button:focus-visible,
+:host(ak-interface-user-presentation) a:focus-visible,
+:host(ak-interface-user-presentation) button:focus-visible,
+:host(ak-interface-user-presentation) .pf-c-button:focus-visible,
+:host(ak-library-impl) a:focus-visible,
+:host(ak-library-impl) button:focus-visible,
+:host(ak-library-impl) .pf-c-button:focus-visible,
+:host(ak-library-impl) .pf-c-card.pf-m-hoverable:focus-visible,
+:host(ak-user-consent-list) .pf-c-button:focus-visible,
+:host(ak-user-consent-list) button:focus-visible,
+:host(ak-user-token-list) .pf-c-button:focus-visible,
+:host(ak-user-token-list) button:focus-visible,
+:host(ak-user-settings-mfa) .pf-c-button:focus-visible,
+:host(ak-user-settings-mfa) button:focus-visible,
+:host(ak-user-session-list) .pf-c-button:focus-visible,
+:host(ak-user-session-list) button:focus-visible,
+:host(ak-user-reputation-list) .pf-c-button:focus-visible,
+:host(ak-user-reputation-list) button:focus-visible,
+:host(ak-user-consent-list) ak-chip::part(chip):focus-visible,
+:host(ak-user-token-list) ak-chip::part(chip):focus-visible,
+:host(ak-user-settings-mfa) ak-chip::part(chip):focus-visible,
+:host(ak-user-session-list) ak-chip::part(chip):focus-visible,
+:host(ak-user-reputation-list) ak-chip::part(chip):focus-visible,
+:host(ak-user-consent-list) ak-spinner-button::part(spinner-button):focus-visible,
+:host(ak-user-token-list) ak-spinner-button::part(spinner-button):focus-visible,
+:host(ak-user-settings-mfa) ak-spinner-button::part(spinner-button):focus-visible,
+:host(ak-user-session-list) ak-spinner-button::part(spinner-button):focus-visible,
+:host(ak-user-reputation-list) ak-spinner-button::part(spinner-button):focus-visible {
+    outline: var(--ak-focus-outline) !important;
+    outline-offset: var(--ak-focus-outline-offset) !important;
+}
+
+:host(ak-library-impl) input[type="text"]:focus-visible,
+:host(ak-library-impl) input[type="search"]:focus-visible,
+:host(ak-library-impl) .pf-c-form-control:focus-visible {
+    outline: var(--ak-focus-outline) !important;
+    outline-offset: 2px !important;
+    box-shadow: var(--ak-input-shadow), var(--ak-focus-ring-shadow) !important;
 }
 
 /* ===== DASHBOARD CARDS ===== */
@@ -2386,4 +2531,86 @@ ak-app-icon::part(icon image) {
     background: rgba(0, 0, 0, 0.5) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after,
+    :host,
+    :host *,
+    :host *::before,
+    :host *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+
+    :host(ak-stage-authenticator-totp) .pf-c-button.pf-m-secondary:hover,
+    :host(ak-stage-identification) .pf-c-button.pf-m-primary:hover,
+    :host(ak-stage-identification) .pf-c-button.pf-m-secondary:hover,
+    :host(ak-stage-identification) button[type="submit"].pf-c-button.pf-m-primary:hover,
+    :host(ak-stage-identification) button.pf-m-primary:hover,
+    :host(ak-stage-identification) .source-button:hover,
+    :host(ak-stage-user-login) .pf-c-button.pf-m-primary:hover,
+    :host(ak-stage-user-login) .pf-c-button.pf-m-secondary:hover,
+    :host(ak-stage-password) .pf-c-button.pf-m-primary:hover,
+    :host(ak-stage-password) .pf-c-button.pf-m-secondary:hover,
+    :host(ak-stage-password) button.pf-m-primary:hover,
+    :host(ak-stage-authenticator-validate) .pf-c-button.pf-m-primary:hover,
+    :host(ak-stage-authenticator-validate) .pf-c-button.pf-m-secondary:hover,
+    :host(ak-stage-authenticator-validate-code) .pf-c-button.pf-m-primary:hover,
+    :host(ak-stage-authenticator-validate-code) .pf-c-button.pf-m-secondary:hover,
+    :host(ak-stage-authenticator-webauthn) .pf-c-button.pf-m-secondary:hover,
+    :host(ak-stage-authenticator-validate-duo) .pf-c-button.pf-m-primary:hover,
+    :host(ak-stage-authenticator-validate-webauthn) .pf-c-button.pf-m-primary:hover,
+    :host(ak-stage-authenticator-static) .pf-c-button.pf-m-primary:hover,
+    :host(ak-flow-executor) .pf-c-button.pf-m-secondary:hover,
+    :host(ak-user-settings) .pf-c-button.pf-m-primary:hover,
+    :host(ak-user-settings) .pf-c-card:hover,
+    :host(ak-user-settings-flow-executor) .pf-c-button.pf-m-primary:hover,
+    :host(ak-user-settings-flow-executor) .pf-c-card:hover,
+    :host(ak-user-settings-password) .pf-c-button.pf-m-primary:hover,
+    :host(ak-user-settings-password) .pf-c-card:hover,
+    :host(ak-user-stage-prompt) .pf-c-button.pf-m-primary:hover,
+    :host(ak-form-element-horizontal) .pf-c-button.pf-m-primary:hover,
+    :host(ak-stage-prompt) .pf-c-button.pf-m-primary:hover,
+    :host(ak-user-settings-source-oauth) .pf-c-button.pf-m-primary:hover,
+    :host(ak-user-settings-source-oauth) .pf-c-button.pf-m-danger:hover,
+    .pf-c-card.pf-m-compact:hover,
+    .pf-c-login__main-footer-links-item-link:hover,
+    .pf-c-login__main-footer-links-item button:hover,
+    :host(ak-interface-user) a[href*="/if/admin/"]:hover,
+    :host(ak-interface-user-presentation) a[href*="/if/admin/"]:hover,
+    :host(ak-interface-user) .pf-c-page__header-tools-item a.pf-c-button.pf-m-secondary:hover,
+    :host(ak-interface-user-presentation) .pf-c-page__header-tools-item a.pf-c-button.pf-m-secondary:hover,
+    :host(ak-library-impl) .pf-c-card.pf-m-hoverable:hover,
+    :host(ak-user-session-list) .pf-c-toolbar .pf-c-button:hover,
+    :host(ak-user-settings-mfa) .pf-c-toolbar .pf-c-button:hover,
+    :host(ak-user-consent-list) .pf-c-toolbar .pf-c-button:hover,
+    :host(ak-user-reputation-list) .pf-c-toolbar .pf-c-button:hover,
+    :host(ak-user-token-list) .pf-c-toolbar .pf-c-button:hover,
+    :host(ak-user-session-list) ak-spinner-button .pf-c-button:hover,
+    :host(ak-user-settings-mfa) ak-spinner-button .pf-c-button:hover,
+    :host(ak-user-consent-list) ak-spinner-button .pf-c-button:hover,
+    :host(ak-user-reputation-list) ak-spinner-button .pf-c-button:hover,
+    :host(ak-user-token-list) ak-spinner-button .pf-c-button:hover,
+    :host(ak-user-session-list) ak-spinner-button::part(spinner-button):hover,
+    :host(ak-user-settings-mfa) ak-spinner-button::part(spinner-button):hover,
+    :host(ak-user-consent-list) ak-spinner-button::part(spinner-button):hover,
+    :host(ak-user-reputation-list) ak-spinner-button::part(spinner-button):hover,
+    :host(ak-user-token-list) ak-spinner-button::part(spinner-button):hover,
+    :host(ak-user-settings-mfa) .pf-c-dropdown__toggle.pf-m-primary:hover,
+    :host(ak-user-token-list) .pf-c-button.pf-m-secondary:hover,
+    :host(ak-user-consent-list) ak-chip:hover {
+        transform: none !important;
+    }
+
+    :host(ak-stage-identification) .source-button:hover::before {
+        animation: none !important;
+    }
 }
