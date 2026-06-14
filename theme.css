@@ -617,15 +617,6 @@ ak-flow-executor.pf-c-login {
         inset 0 1px 0 var(--ak-glass-highlight-strong) !important;
 }
 
-/* Z-index fix for text */
-:host(ak-stage-user-login) .pf-c-button.pf-m-primary *,
-:host(ak-stage-user-login) .pf-c-button.pf-m-secondary *,
-:host(ak-stage-identification) .pf-c-button.pf-m-primary *,
-:host(ak-stage-identification) .pf-c-button.pf-m-secondary * {
-    position: relative !important;
-    z-index: 2 !important;
-}
-
 /* ========================================= */
 /* SOCIAL LOGIN BUTTONS (GLASSMORPHISM)      */
 /* ========================================= */
@@ -757,8 +748,6 @@ ak-flow-executor.pf-c-login {
 /* ===== RADIO & CHECKBOX (REMEMBER ME) ===== */
 
 .pf-c-check,
-.pf-c-switch,
-.pf-c-check,
 .pf-c-switch {
     margin: 20px 0 !important;
     display: flex !important;
@@ -769,8 +758,6 @@ ak-flow-executor.pf-c-login {
 .pf-c-check__input,
 .pf-c-switch__input,
 .pf-c-login input[type="checkbox"],
-.pf-c-check__input,
-.pf-c-switch__input,
 :host(.pf-c-login) input[type="checkbox"],
 :host(.pf-c-login) input[id*="authentik-remember-me"],
 :host(.pf-c-login) input[name*="remember"] {
@@ -796,8 +783,6 @@ ak-flow-executor.pf-c-login {
 .pf-c-check__input:checked,
 .pf-c-switch__input:checked,
 .pf-c-login input[type="checkbox"]:checked,
-.pf-c-check__input:checked,
-.pf-c-switch__input:checked,
 :host(.pf-c-login) input[type="checkbox"]:checked,
 :host(.pf-c-login) input[id*="authentik-remember-me"]:checked,
 :host(.pf-c-login) input[name*="remember"]:checked {
@@ -812,8 +797,6 @@ ak-flow-executor.pf-c-login {
 .pf-c-check__input:checked::after,
 .pf-c-switch__input:checked::after,
 .pf-c-login input[type="checkbox"]:checked::after,
-.pf-c-check__input:checked::after,
-.pf-c-switch__input:checked::after,
 :host(.pf-c-login) input[type="checkbox"]:checked::after,
 :host(.pf-c-login) input[id*="authentik-remember-me"]:checked::after,
 :host(.pf-c-login) input[name*="remember"]:checked::after {
@@ -836,26 +819,9 @@ ak-flow-executor.pf-c-login {
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
 }
 
-/* ===== HIDE 'Powered by authentik' ===== */
-
-/* If text is in a span */
-span:contains("Propulsé par"),
-span:contains("Powered by") {
-    display: none !important;
-    visibility: hidden !important;
-    font-size: 0 !important;
-    line-height: 0 !important;
-}
-
-/* If it's in a <ul> list in footer */
-.pf-c-login__footer .pf-c-list.pf-m-inline,
-ul.pf-c-list.pf-m-inline li span:contains("authentik") {
-    display: none !important;
-    visibility: hidden !important;
-}
-
-/* Fallback selector: hide all brand links elements */
+/* Hide powered-by/footer brand links */
 ak-brand-links,
+.pf-c-login__footer .pf-c-list.pf-m-inline,
 .pf-c-login__footer .pf-c-login__footer .pf-c-list li:last-child,
 *[data-ouia-component-type="PF4/Footer"],
 ul.pf-c-list.pf-m-inline,
@@ -867,7 +833,6 @@ ul.pf-c-list.pf-m-inline,
 /* ===== LOGIN PAGE MODERN DESIGN ===== */
 
 /* Page Background */
-:host(.pf-c-login),
 :host(.pf-c-login) {
     /* Fixed background workaround for iOS */
     position: relative !important;
@@ -914,9 +879,6 @@ ul.pf-c-list.pf-m-inline,
     -webkit-backdrop-filter: var(--ak-glass-filter-login) !important;
     border: 1px solid var(--ak-glass-border-subtle) !important;
     border-radius: var(--ak-radius-login) !important;
-    box-shadow:
-        var(--ak-glass-shadow-xl),
-        var(--ak-glass-shadow-inset) !important;
     box-shadow: var(--ak-login-card-shadow) !important;
     padding: 45px !important;
     position: relative !important;
@@ -936,8 +898,6 @@ ul.pf-c-list.pf-m-inline,
     max-width: 570px !important;
     /* iOS Fix: max-width px instead of vh */
     margin: auto !important;
-    height: fit-content !important;
-    /* Ensure it shrinks to content */
 }
 
 /* Hide empty social links container to prevent spacing issues */
@@ -949,7 +909,6 @@ ak-brand-links:empty {
 }
 
 /* Agrandissement exceptionnel pour le stage TOTP */
-:host(.pf-c-login) .pf-c-login__main:has(ak-stage-authenticator-totp),
 :host(.pf-c-login) .pf-c-login__main:has(ak-stage-authenticator-totp) {
     max-height: 90vh !important;
     max-width: 600px !important;
@@ -1132,8 +1091,6 @@ ak-loading-overlay {
     /* Force height */
     padding-top: 12px !important;
     padding-bottom: 12px !important;
-    padding-top: 12px !important;
-    padding-bottom: 12px !important;
 }
 
 /* FIX: Disconnect Button (Danger) in User Settings */
@@ -1194,7 +1151,6 @@ ak-loading-overlay {
     border-color: var(--ak-button-border-hover) !important;
     transform: translateY(-2px) !important;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
-    color: var(--ak-color-text-on-glass) !important;
     color: var(--ak-color-text-on-glass) !important;
 }
 
@@ -1394,13 +1350,16 @@ ak-loading-overlay {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
-/* IOS/Mobile Fix: .pf-c-page needs relative positioning, fixed bg moved to ::before */
+/* Page wrapper background; admin overrides below remove it where needed. */
 .pf-c-page {
-    /* iOS Fix: moved to pseudo-element to preventing scrolling glitch */
-    /* background-image removed from here, handled via ::before on specific pages or globally if needed */
     position: relative !important;
     background: transparent !important;
     background-color: transparent !important;
+    background-image: var(--ak-flow-background) !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
 }
 
 /* Ensure inner page containers are transparent so the background shows through */
@@ -1416,36 +1375,10 @@ ak-loading-overlay {
     background-color: transparent !important;
 }
 
-/* Global Background: ONLY apply outside of Admin Interface */
-/* This prevents the background from leaking into the admin panel */
-/* Global Background: Applied generally, but hidden in specific contexts below */
-/* OPT-IN BACKGROUND STRATEGY */
-/* Only apply the fixed background to User Interface and Login flows */
-/* This automatically excludes the Admin Interface */
-
-/* REF-INSPIRED BACKGROUND STRATEGY */
-/* Apply background directly to the page wrapper, like in theme-ref-icon.css */
-.pf-c-page {
-    background-image: var(--ak-flow-background) !important;
-    background-size: cover !important;
-    background-position: center !important;
-    background-repeat: no-repeat !important;
-    background-attachment: fixed !important;
-}
-
 /* HIJACK ADMIN PANEL: Remove background image in admin interface */
 :host(ak-interface-admin) .pf-c-page {
     background-image: none !important;
     background-color: var(--pf-global--BackgroundColor--100) !important;
-}
-
-/* DASHBOARD TRANSPARENCY FIX */
-/* Force variables to transparent inside the library/dashboard host AND user interface wrapper */
-:host(ak-library-impl),
-:host(ak-interface-user) {
-    --pf-global--BackgroundColor--100: transparent !important;
-    --pf-c-page--BackgroundColor: transparent !important;
-    --pf-c-page__main-section--BackgroundColor: transparent !important;
 }
 
 /* DASHBOARD TRANSPARENCY FIX */
@@ -1673,7 +1606,6 @@ ak-loading-overlay {
 
 :host(ak-library-impl) .pf-c-card__title,
 :host(ak-library-impl) .pf-c-card__body {
-    color: var(--ak-color-text-on-glass) !important;
     color: var(--ak-color-text-on-glass) !important;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
 }
@@ -1975,7 +1907,6 @@ ak-app-icon::part(icon image) {
     --pf-c-label__icon--Color: #4d9144;
     --pf-c-label__content--before--BorderColor: #474747 !important;
     --pf-c-label__content--Color: var(--pf-c-label--m-green__content--Color);
-    --pf-c-label__content--before--BorderColor: var(--pf-c-label--m-green__content--before--BorderColor);
     --pf-c-label__content--link--hover--before--BorderColor: var(--pf-c-label--m-green__content--link--hover--before--BorderColor);
     --pf-c-label__content--link--focus--before--BorderColor: var(--pf-c-label--m-green__content--link--focus--before--BorderColor);
     --pf-c-label--m-outline__content--Color: var(--pf-c-label--m-outline--m-green__content--Color);
@@ -2007,15 +1938,17 @@ ak-app-icon::part(icon image) {
 
 
 .pf-c-login__main-footer-links {
-    margin-top: 0 !important;
+    margin-top: 10px !important;
     position: relative !important;
     display: flex !important;
+    flex-direction: row !important;
     justify-content: center !important;
-    /* Ensure separator is full width on top */
+    align-items: center !important;
     flex-wrap: wrap !important;
+    gap: 12px !important;
 }
 
-/* Custom CSS-only Separator "Ou" */
+/* CSS-only separator above social login buttons */
 .pf-c-login__main-footer-links::before {
     content: var(--ak-social-separator-text) !important;
     display: block !important;
@@ -2027,8 +1960,9 @@ ak-app-icon::part(icon image) {
     margin-bottom: 20px !important;
     margin-top: 10px !important;
     font-weight: 400 !important;
+    margin: 10px 0 15px 0;
+    letter-spacing: 0.4px;
 
-    /* The Line Trick: Solid White & Balanced Gap for "Continuer avec" */
     background: linear-gradient(to right,
             rgba(255, 255, 255, 1) 0%,
             rgba(255, 255, 255, 1) 32%,
@@ -2054,21 +1988,6 @@ ak-app-icon::part(icon image) {
     text-decoration: none !important;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
 }
-
-/* Resize the icon (FontAwesome or SVG) */
-.pf-c-login__main-footer-links-item-link i,
-.pf-c-login__main-footer-links-item-link svg {
-    /* Revert to slightly larger icon since text is gone */
-    font-size: 24px !important;
-    width: 24px !important;
-    height: 24px !important;
-    text-align: center !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-}
-
-/* Ensure nice casing */
 
 /* Resize the icon (FontAwesome or SVG) */
 .pf-c-login__main-footer-links-item-link i,
@@ -2101,20 +2020,6 @@ ak-app-icon::part(icon image) {
 .pf-c-login__main-footer-links-item-link img {
     margin-right: 8px !important;
     max-height: 20px !important;
-}
-
-/* ===== SOCIAL BUTTONS IN FOOTER (Discord, Google, etc.) ===== */
-/* Horizontal layout with white glassmorphism matching login button */
-
-/* Container for horizontal layout */
-.pf-c-login__main-footer-links {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 12px !important;
-    margin-top: 10px !important;
 }
 
 .pf-c-login__main-footer-links-item {
@@ -2177,27 +2082,12 @@ ak-app-icon::part(icon image) {
     cursor: pointer;
 }
 
-/* Separator "ou" above buttons */
-.pf-c-login__main-footer-links::before {
-    content: "────────  ou  ────────";
-    display: block;
-    width: 100%;
-    color: #b8bbc2;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 500;
-    margin: 10px 0 15px 0;
-    letter-spacing: 0.4px;
-    opacity: 0.8;
-}
-
 /* ===== RESPONSIVE MOBILE ===== */
 @media (max-width: 768px) {
 
     /* Force le background de la page sur mobile */
     .pf-c-page,
     body,
-    :host(.pf-c-login),
     :host(.pf-c-login) {
         background: transparent !important;
         background-color: transparent !important;
