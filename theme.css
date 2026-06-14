@@ -821,12 +821,12 @@ ak-flow-executor.pf-c-login {
 }
 
 /* Hide powered-by/footer brand links */
-ak-brand-links,
+.pf-c-login ak-brand-links,
+.pf-c-login__footer ak-brand-links,
+.pf-c-login__footer [data-ouia-component-type="PF4/Footer"],
 .pf-c-login__footer .pf-c-list.pf-m-inline,
-.pf-c-login__footer .pf-c-login__footer .pf-c-list li:last-child,
-*[data-ouia-component-type="PF4/Footer"],
-ul.pf-c-list.pf-m-inline,
-.pf-c-list.pf-m-inline {
+.pf-c-login__footer ul.pf-c-list.pf-m-inline,
+.pf-c-login__footer .pf-c-list.pf-m-inline li:last-child {
     display: none !important;
     visibility: hidden !important;
 }
@@ -2315,8 +2315,7 @@ ak-app-icon::part(icon image) {
 
     /* Box login plein écran sur mobile - TRANSPARENTE */
     :host(.pf-c-login),
-    body :host(.pf-c-login),
-    :host(.pf-c-login) {
+    body :host(.pf-c-login) {
         width: 100% !important;
         max-width: 100% !important;
         min-width: 100% !important;
@@ -2349,8 +2348,7 @@ ak-app-icon::part(icon image) {
     }
 
     :host(.pf-c-login) .pf-c-login__main,
-    body :host(.pf-c-login) .pf-c-login__main,
-    :host(.pf-c-login) .pf-c-login__main {
+    body :host(.pf-c-login) .pf-c-login__main {
         width: 100% !important;
         max-width: 100% !important;
         box-sizing: border-box !important;
