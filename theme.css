@@ -12,12 +12,153 @@
    It overrides standard PatternFly and Authentik components.
 */
 
-/* ===== EASY CUSTOMIZATION ===== */
-/* Change the background image URL below */
+/* ===== DESIGN TOKENS & EASY CUSTOMIZATION ===== */
 :root {
+    /* Public customization */
     --ak-flow-background: var(--ak-global--background-image, url(/static/dist/media/wallpaper9.webp));
     --ak-social-separator-text: "Continue with";
     --ak-accent: #d0ced0;
+
+    /* Base surfaces and neutral palette */
+    --ak-color-neutral-50: oklab(0.9067 -0 0);
+    --ak-color-neutral-100: oklab(0.8292 -0.0007 -0.0016);
+    --ak-color-neutral-200: oklab(0.7407 -0.0007 -0.0017);
+    --ak-color-neutral-300: oklab(0.6232 -0.0003 -0.0032);
+    --ak-color-neutral-400: oklab(0.4602 -0.0003 -0.0034);
+    --ak-color-neutral-500: oklab(0.3906 0.0001 -0.0052);
+    --ak-color-neutral-600: oklab(0.3369 0.0001 -0.0054);
+    --ak-color-neutral-700: oklab(0.2795 -0.0021 -0.0083);
+    --ak-color-neutral-800: oklab(0.2303 -0.0008 -0.0083);
+    --ak-color-neutral-850: oklab(0.2585 -0.0027 -0.0066);
+    --ak-color-neutral-900: oklab(0.1798 -0.0034 -0.0053);
+    --ak-color-background-base: #0d0d0d;
+    --ak-color-background-page: var(--ak-color-neutral-800);
+    --ak-color-background-page-alt: var(--ak-color-neutral-900);
+    --ak-color-background-page-raised: var(--ak-color-neutral-700);
+    --ak-color-background-page-overlay: var(--ak-color-neutral-600);
+    --ak-color-background-hero: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --ak-color-border-default: var(--ak-color-neutral-500);
+    --ak-color-border-strong: var(--ak-color-neutral-400);
+    --ak-color-border-muted: var(--ak-color-neutral-200);
+
+    /* Text and links */
+    --ak-color-text-primary: var(--ak-color-neutral-50);
+    --ak-color-text-secondary: var(--ak-color-neutral-200);
+    --ak-color-text-muted: oklab(0.3659 -0.0025 -0.0061);
+    --ak-color-text-inverse: var(--ak-color-neutral-900);
+    --ak-color-text-on-glass: white;
+    --ak-color-text-on-glass-secondary: rgba(255, 255, 255, 0.9);
+    --ak-color-link: oklab(70.367% -0.07498 -0.139);
+    --ak-color-link-authentik: oklab(67.552% -0.05374 -0.16817);
+    --ak-color-link-hover: oklab(0.7706 -0.0485 -0.1012);
+    --ak-color-link-visited: oklab(0.7137 0.0522 -0.151);
+
+    /* Accent and status colors */
+    --ak-color-accent: var(--ak-accent);
+    --ak-color-primary: oklab(0.522 -0.0434 -0.1717);
+    --ak-color-focus: rgba(102, 126, 234, 0.5);
+    --ak-color-focus-glass: rgba(102, 126, 234, 0.7);
+    --ak-color-focus-strong: rgba(102, 126, 234, 0.8);
+    --ak-color-info: var(--ak-color-link);
+    --ak-color-success: oklab(0.6488 -0.1066 0.0846);
+    --ak-color-success-glass: rgba(40, 167, 69, 0.25);
+    --ak-color-success-border: rgba(40, 167, 69, 0.4);
+    --ak-color-success-shadow: rgba(40, 167, 69, 0.15);
+    --ak-color-danger: oklab(0.6739 0.1853 0.1022);
+    --ak-color-danger-hover: oklab(0.723 0.153 0.0784);
+    --ak-color-danger-glass: rgba(220, 53, 69, 0.15);
+    --ak-color-danger-glass-hover: rgba(220, 53, 69, 0.25);
+    --ak-color-danger-border: rgba(220, 53, 69, 0.3);
+    --ak-color-danger-border-hover: rgba(220, 53, 69, 0.45);
+    --ak-color-danger-shadow: rgba(220, 53, 69, 0.1);
+    --ak-color-danger-shadow-hover: rgba(220, 53, 69, 0.2);
+    --ak-color-warning: oklab(0.7864 0.0298 0.1604);
+    --ak-color-warning-hover: oklab(0.8354 0.0112 0.1471);
+
+    /* Glass surfaces, borders, and shadows */
+    --ak-glass-bg-subtle: rgba(255, 255, 255, 0.03);
+    --ak-glass-bg-card: rgba(255, 255, 255, 0.05);
+    --ak-glass-bg-control: rgba(255, 255, 255, 0.06);
+    --ak-glass-bg: rgba(255, 255, 255, 0.08);
+    --ak-glass-bg-raised: rgba(255, 255, 255, 0.1);
+    --ak-glass-bg-strong: rgba(255, 255, 255, 0.15);
+    --ak-glass-bg-hover: rgba(255, 255, 255, 0.2);
+    --ak-glass-bg-hover-strong: rgba(255, 255, 255, 0.25);
+    --ak-glass-border-subtle: rgba(255, 255, 255, 0.1);
+    --ak-glass-border: rgba(255, 255, 255, 0.2);
+    --ak-glass-border-strong: rgba(255, 255, 255, 0.3);
+    --ak-glass-border-hover: rgba(255, 255, 255, 0.4);
+    --ak-glass-highlight-subtle: rgba(255, 255, 255, 0.05);
+    --ak-glass-highlight: rgba(255, 255, 255, 0.1);
+    --ak-glass-highlight-strong: rgba(255, 255, 255, 0.15);
+    --ak-glass-shadow-xs: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --ak-glass-shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --ak-glass-shadow-md: 0 4px 15px rgba(0, 0, 0, 0.2);
+    --ak-glass-shadow-lg: 0 8px 15px rgba(0, 0, 0, 0.2);
+    --ak-glass-shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.15);
+    --ak-glass-shadow-inset: inset 0 1px 0 var(--ak-glass-highlight);
+    --ak-glass-shadow-inset-subtle: inset 0 1px 0 var(--ak-glass-highlight-subtle);
+    --ak-glass-filter-soft: blur(10px);
+    --ak-glass-filter-panel: blur(20px);
+    --ak-glass-filter-control: blur(20px) saturate(130%);
+    --ak-glass-filter-card: blur(20px) saturate(130%);
+    --ak-glass-filter-login: blur(40px) saturate(130%);
+
+    /* Controls, buttons, inputs, and cards */
+    --ak-control-radius: 14px;
+    --ak-button-bg: var(--ak-glass-bg-strong);
+    --ak-button-bg-hover: var(--ak-glass-bg-hover-strong);
+    --ak-button-bg-secondary: var(--ak-glass-bg);
+    --ak-button-bg-secondary-hover: var(--ak-glass-bg-hover);
+    --ak-button-border: var(--ak-glass-border-strong);
+    --ak-button-border-secondary: var(--ak-glass-border);
+    --ak-button-border-hover: var(--ak-glass-border-hover);
+    --ak-button-shadow: 0 6px 20px rgba(0, 0, 0, 0.15), 0 2px 8px var(--ak-glass-highlight);
+    --ak-button-shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.2), 0 4px 12px var(--ak-glass-highlight-strong);
+    --ak-button-shadow-secondary: var(--ak-glass-shadow-xs);
+    --ak-button-shadow-secondary-hover: var(--ak-glass-shadow-lg);
+    --ak-input-bg: var(--ak-glass-bg-control);
+    --ak-input-bg-focus: var(--ak-glass-bg);
+    --ak-input-border: 1.5px solid var(--ak-glass-border);
+    --ak-input-border-focus: var(--ak-color-focus);
+    --ak-input-shadow: var(--ak-glass-shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --ak-select-option-bg: #1f1f1f;
+    --ak-action-confirm-bg: var(--ak-color-success-glass);
+    --ak-action-confirm-border: var(--ak-color-success-border);
+    --ak-action-confirm-shadow: var(--ak-color-success-shadow);
+    --ak-card-bg: var(--ak-glass-bg-card);
+    --ak-dashboard-card-bg: var(--ak-glass-bg);
+    --ak-card-bg-hover: var(--ak-glass-bg-strong);
+    --ak-card-border: rgba(255, 255, 255, 0.15);
+    --ak-card-border-hover: rgba(102, 126, 234, 0.4);
+    --ak-card-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), var(--ak-glass-shadow-inset-subtle);
+    --ak-card-shadow-hover: 0 8px 32px rgba(102, 126, 234, 0.25), 0 4px 12px rgba(118, 75, 162, 0.2);
+    --ak-login-card-shadow: rgba(0, 0, 0, 0.1) 0px 4px 16px, rgba(255, 255, 255, 0.05) 0px 1px 0px inset;
+
+    /* Radius, spacing, and motion */
+    --ak-radius-xs: 5px;
+    --ak-radius-sm: 8px;
+    --ak-radius-md: 12px;
+    --ak-radius-lg: 14px;
+    --ak-radius-xl: 20px;
+    --ak-radius-login: 24px;
+    --ak-space-1: 4px;
+    --ak-space-2: 8px;
+    --ak-space-3: 10px;
+    --ak-space-4: 12px;
+    --ak-space-5: 15px;
+    --ak-space-6: 20px;
+    --ak-space-7: 24px;
+    --ak-motion-duration-fast: 0.2s;
+    --ak-motion-duration-standard: 0.3s;
+    --ak-motion-duration-slow: 0.6s;
+    --ak-motion-ease-standard: ease;
+    --ak-motion-ease-in-out: ease-in-out;
+    --ak-motion-ease-control: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ak-motion-ease-material: cubic-bezier(0.4, 0, 0.2, 1);
+    --ak-transition-fast: all var(--ak-motion-duration-fast) var(--ak-motion-ease-standard);
+    --ak-transition-standard: all var(--ak-motion-duration-standard) var(--ak-motion-ease-standard);
+    --ak-transition-control: all var(--ak-motion-duration-standard) var(--ak-motion-ease-control);
 }
 
 /* ===== FIX: Skip-to-content accessibility button ===== */
@@ -61,7 +202,7 @@ ak-skip-to-content a:focus {
    So we must apply the wallpaper to body/html directly. */
 body,
 html {
-    background-color: #0d0d0d !important;
+    background-color: var(--ak-color-background-base) !important;
     background-image: var(--ak-flow-background) !important;
     background-size: cover !important;
     background-position: center !important;
@@ -187,59 +328,59 @@ ak-flow-executor.pf-c-login {
 /* ===== FORCE DARK MODE ===== */
 
 :root {
-    --pf-global--palette--black-50: oklab(0.9067 -0 0) !important;
-    --pf-global--palette--black-100: oklab(0.8292 -0.0007 -0.0016) !important;
-    --pf-global--palette--black-200: oklab(0.7407 -0.0007 -0.0017) !important;
-    --pf-global--palette--black-300: oklab(0.6232 -0.0003 -0.0032) !important;
-    --pf-global--palette--black-400: oklab(0.4602 -0.0003 -0.0034) !important;
-    --pf-global--palette--black-500: oklab(0.3906 0.0001 -0.0052) !important;
-    --pf-global--palette--black-600: oklab(0.3369 0.0001 -0.0054) !important;
-    --pf-global--palette--black-700: oklab(0.2795 -0.0021 -0.0083) !important;
-    --pf-global--palette--black-800: oklab(0.2303 -0.0008 -0.0083) !important;
-    --pf-global--palette--black-900: oklab(0.1798 -0.0034 -0.0053) !important;
-    --pf-global--palette--red-9999: oklab(0.6739 0.1853 0.1022) !important;
-    --pf-global--palette--red-8888: oklab(0.723 0.153 0.0784) !important;
-    --pf-v4-global--palette--blue-300: oklab(70.367% -0.07498 -0.139) !important;
-    --ak-global--palette--blue-300: oklab(67.552% -0.05374 -0.16817) !important;
+    --pf-global--palette--black-50: var(--ak-color-neutral-50) !important;
+    --pf-global--palette--black-100: var(--ak-color-neutral-100) !important;
+    --pf-global--palette--black-200: var(--ak-color-neutral-200) !important;
+    --pf-global--palette--black-300: var(--ak-color-neutral-300) !important;
+    --pf-global--palette--black-400: var(--ak-color-neutral-400) !important;
+    --pf-global--palette--black-500: var(--ak-color-neutral-500) !important;
+    --pf-global--palette--black-600: var(--ak-color-neutral-600) !important;
+    --pf-global--palette--black-700: var(--ak-color-neutral-700) !important;
+    --pf-global--palette--black-800: var(--ak-color-neutral-800) !important;
+    --pf-global--palette--black-900: var(--ak-color-neutral-900) !important;
+    --pf-global--palette--red-9999: var(--ak-color-danger) !important;
+    --pf-global--palette--red-8888: var(--ak-color-danger-hover) !important;
+    --pf-v4-global--palette--blue-300: var(--ak-color-link) !important;
+    --ak-global--palette--blue-300: var(--ak-color-link-authentik) !important;
     --pf-global--palette--blue-300: var(--pf-v4-global--palette--blue-300) !important;
-    --pf-global--BackgroundColor--100: oklab(0.2303 -0.0008 -0.0083) !important;
-    --pf-global--BackgroundColor--150: oklab(0.2585 -0.0027 -0.0066) !important;
-    --pf-global--BackgroundColor--200: oklab(0.1798 -0.0034 -0.0053) !important;
-    --pf-global--BackgroundColor--300: oklab(0.2795 -0.0021 -0.0083) !important;
-    --pf-global--BackgroundColor--400: oklab(0.3369 0.0001 -0.0054) !important;
-    --pf-global--BackgroundColor--light-100: oklab(0.2303 -0.0008 -0.0083) !important;
-    --pf-global--BackgroundColor--light-200: oklab(0.1798 -0.0034 -0.0053) !important;
-    --pf-global--BackgroundColor--light-300: oklab(0.2795 -0.0021 -0.0083) !important;
-    --pf-global--BackgroundColor--dark-100: oklab(0.2303 -0.0008 -0.0083) !important;
-    --pf-global--BackgroundColor--dark-200: oklab(0.1798 -0.0034 -0.0053) !important;
-    --pf-global--BackgroundColor--dark-300: oklab(0.2795 -0.0021 -0.0083) !important;
-    --pf-global--BackgroundColor--dark-400: oklab(0.3369 0.0001 -0.0054) !important;
-    --pf-global--BorderColor--100: oklab(0.3906 0.0001 -0.0052) !important;
-    --pf-global--BorderColor--200: oklab(0.4602 -0.0003 -0.0034) !important;
-    --pf-global--BorderColor--300: oklab(0.3906 0.0001 -0.0052) !important;
-    --pf-global--BorderColor--400: oklab(0.7407 -0.0007 -0.0017) !important;
-    --pf-global--Color--100: oklab(0.9067 -0 0) !important;
-    --pf-global--Color--200: oklab(0.7407 -0.0007 -0.0017) !important;
+    --pf-global--BackgroundColor--100: var(--ak-color-background-page) !important;
+    --pf-global--BackgroundColor--150: var(--ak-color-neutral-850) !important;
+    --pf-global--BackgroundColor--200: var(--ak-color-background-page-alt) !important;
+    --pf-global--BackgroundColor--300: var(--ak-color-background-page-raised) !important;
+    --pf-global--BackgroundColor--400: var(--ak-color-background-page-overlay) !important;
+    --pf-global--BackgroundColor--light-100: var(--ak-color-background-page) !important;
+    --pf-global--BackgroundColor--light-200: var(--ak-color-background-page-alt) !important;
+    --pf-global--BackgroundColor--light-300: var(--ak-color-background-page-raised) !important;
+    --pf-global--BackgroundColor--dark-100: var(--ak-color-background-page) !important;
+    --pf-global--BackgroundColor--dark-200: var(--ak-color-background-page-alt) !important;
+    --pf-global--BackgroundColor--dark-300: var(--ak-color-background-page-raised) !important;
+    --pf-global--BackgroundColor--dark-400: var(--ak-color-background-page-overlay) !important;
+    --pf-global--BorderColor--100: var(--ak-color-border-default) !important;
+    --pf-global--BorderColor--200: var(--ak-color-border-strong) !important;
+    --pf-global--BorderColor--300: var(--ak-color-border-default) !important;
+    --pf-global--BorderColor--400: var(--ak-color-border-muted) !important;
+    --pf-global--Color--100: var(--ak-color-text-primary) !important;
+    --pf-global--Color--200: var(--ak-color-text-secondary) !important;
     --pf-global--active-color--100: var(--pf-v4-global--palette--blue-300) !important;
-    --pf-global--primary-color--300: oklab(0.522 -0.0434 -0.1717) !important;
+    --pf-global--primary-color--300: var(--ak-color-primary) !important;
     --pf-global--primary-color--100: var(--pf-global--primary-color--300) !important;
     --pf-global--link--Color: var(--pf-v4-global--palette--blue-300) !important;
-    --pf-global--link--Color--hover: oklab(0.7706 -0.0485 -0.1012) !important;
-    --pf-global--link--Color--visited: oklab(0.7137 0.0522 -0.151) !important;
-    --pf-global--disabled-color--100: oklab(0.4602 -0.0003 -0.0034) !important;
-    --pf-global--disabled-color--200: oklab(0.3906 0.0001 -0.0052) !important;
-    --pf-global--disabled-color--300: oklab(0.7407 -0.0007 -0.0017) !important;
-    --pf-global--icon--Color--light: oklab(0.7407 -0.0007 -0.0017) !important;
-    --pf-global--icon--Color--dark: oklab(0.7407 -0.0007 -0.0017) !important;
-    --pf-global--Color--dark-100: oklab(0.9067 -0 0) !important;
-    --pf-global--Color--dark-200: oklab(0.7407 -0.0007 -0.0017) !important;
-    --pf-global--Color--light-100: oklab(0.9067 -0 0) !important;
-    --pf-global--Color--light-200: oklab(0.7407 -0.0007 -0.0017) !important;
-    --pf-global--Color--light-300: oklab(0.3659 -0.0025 -0.0061) !important;
-    --pf-global--BorderColor--dark-100: oklab(0.3906 0.0001 -0.0052) !important;
-    --pf-global--BorderColor--light-100: oklab(0.3906 0.0001 -0.0052) !important;
-    --pf-global--primary-color--light-100: oklab(67.552% -0.05374 -0.16817) !important;
-    --pf-global--primary-color--dark-100: oklab(67.552% -0.05374 -0.16817) !important;
+    --pf-global--link--Color--hover: var(--ak-color-link-hover) !important;
+    --pf-global--link--Color--visited: var(--ak-color-link-visited) !important;
+    --pf-global--disabled-color--100: var(--ak-color-neutral-400) !important;
+    --pf-global--disabled-color--200: var(--ak-color-neutral-500) !important;
+    --pf-global--disabled-color--300: var(--ak-color-neutral-200) !important;
+    --pf-global--icon--Color--light: var(--ak-color-text-secondary) !important;
+    --pf-global--icon--Color--dark: var(--ak-color-text-secondary) !important;
+    --pf-global--Color--dark-100: var(--ak-color-text-primary) !important;
+    --pf-global--Color--dark-200: var(--ak-color-text-secondary) !important;
+    --pf-global--Color--light-100: var(--ak-color-text-primary) !important;
+    --pf-global--Color--light-200: var(--ak-color-text-secondary) !important;
+    --pf-global--Color--light-300: var(--ak-color-text-muted) !important;
+    --pf-global--BorderColor--dark-100: var(--ak-color-border-default) !important;
+    --pf-global--BorderColor--light-100: var(--ak-color-border-default) !important;
+    --pf-global--primary-color--light-100: var(--ak-color-link-authentik) !important;
+    --pf-global--primary-color--dark-100: var(--ak-color-link-authentik) !important;
     --pf-global--link--Color--light: var(--pf-v4-global--palette--blue-300) !important;
     --pf-global--link--Color--light--hover: var(--pf-global--palette--blue-200) !important;
     --pf-global--link--Color--dark: var(--pf-v4-global--palette--blue-300) !important;
@@ -248,11 +389,11 @@ ak-flow-executor.pf-c-login {
     --pf-global--default-color--300: var(--pf-global--palette--cyan-200) !important;
     --pf-global--info-color--100: var(--pf-global--palette--blue-200) !important;
     --pf-global--info-color--200: var(--pf-global--palette--blue-50) !important;
-    --pf-global--warning-color--100: oklab(0.7864 0.0298 0.1604) !important;
-    --pf-global--warning-color--200: oklab(0.8354 0.0112 0.1471) !important;
+    --pf-global--warning-color--100: var(--ak-color-warning) !important;
+    --pf-global--warning-color--200: var(--ak-color-warning-hover) !important;
     --pf-global--danger-color--100: var(--pf-global--palette--red-100) !important;
     --pf-global--danger-color--200: var(--pf-global--palette--red-50) !important;
-    --pf-global--success-color--100: oklab(0.6488 -0.1066 0.0846) !important;
+    --pf-global--success-color--100: var(--ak-color-success) !important;
     --pf-global--success-color--200: var(--pf-global--palette--green-50) !important;
 
     /* Force browser to render standard controls in dark mode */
@@ -262,11 +403,11 @@ ak-flow-executor.pf-c-login {
 /* Ensure these variables are sticky even if the browser prefers light mode */
 @media (prefers-color-scheme: light) {
     :root {
-        --pf-global--BackgroundColor--100: oklab(0.2303 -0.0008 -0.0083) !important;
-        --pf-global--BackgroundColor--light-100: oklab(0.2303 -0.0008 -0.0083) !important;
-        --pf-global--Color--100: oklab(0.9067 -0 0) !important;
-        --pf-global--Color--light-100: oklab(0.9067 -0 0) !important;
-        --pf-global--Color--dark-100: oklab(0.9067 -0 0) !important;
+        --pf-global--BackgroundColor--100: var(--ak-color-background-page) !important;
+        --pf-global--BackgroundColor--light-100: var(--ak-color-background-page) !important;
+        --pf-global--Color--100: var(--ak-color-text-primary) !important;
+        --pf-global--Color--light-100: var(--ak-color-text-primary) !important;
+        --pf-global--Color--dark-100: var(--ak-color-text-primary) !important;
         /* Re-apply the full block if necessary, but usually overrides are enough */
     }
 }
@@ -293,15 +434,15 @@ ak-flow-executor.pf-c-login {
 .pf-c-form__group-control button,
 :host(.pf-c-login) button[type="button"],
 :host(ak-stage-user-login) button[type="submit"] {
-    border-radius: 14px !important;
+    border-radius: var(--ak-control-radius) !important;
     padding: 10px 20px !important;
     font-weight: 600 !important;
     font-size: 15px !important;
-    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    transition: var(--ak-transition-control) !important;
     text-transform: none !important;
     border: none !important;
-    backdrop-filter: blur(20px) saturate(130%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(130%) !important;
+    backdrop-filter: var(--ak-glass-filter-control) !important;
+    -webkit-backdrop-filter: var(--ak-glass-filter-control) !important;
     position: relative !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
@@ -322,24 +463,24 @@ ak-flow-executor.pf-c-login {
 :host(.pf-c-login) button[type="button"]:first-of-type,
 :host(ak-stage-identification) .pf-c-button.pf-m-primary,
 :host(ak-stage-identification) button[type="submit"].pf-c-button.pf-m-primary {
-    background: rgba(255, 255, 255, 0.15) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.3) !important;
-    color: white !important;
+    background: var(--ak-button-bg) !important;
+    backdrop-filter: var(--ak-glass-filter-soft) !important;
+    -webkit-backdrop-filter: var(--ak-glass-filter-soft) !important;
+    border: 1px solid var(--ak-button-border) !important;
+    color: var(--ak-color-text-on-glass) !important;
     font-weight: 600 !important;
     padding: 14px 24px !important;
-    border-radius: 14px !important;
-    transition: all 0.3s ease !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(255, 255, 255, 0.1) !important;
+    border-radius: var(--ak-control-radius) !important;
+    transition: var(--ak-transition-standard) !important;
+    box-shadow: var(--ak-button-shadow) !important;
 }
 
 :host(ak-stage-identification) .pf-c-button.pf-m-primary:hover,
 :host(ak-stage-identification) button[type="submit"].pf-c-button.pf-m-primary:hover {
-    background: rgba(255, 255, 255, 0.25) !important;
-    border-color: rgba(255, 255, 255, 0.4) !important;
+    background: var(--ak-button-bg-hover) !important;
+    border-color: var(--ak-button-border-hover) !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(255, 255, 255, 0.15) !important;
+    box-shadow: var(--ak-button-shadow-hover) !important;
 }
 
 /* ========================================= */
@@ -349,26 +490,26 @@ ak-flow-executor.pf-c-login {
 /* Neutralize 'Yes' and 'No' buttons to Standard Glass Style */
 :host(ak-stage-user-login) .pf-c-button.pf-m-primary,
 :host(ak-stage-user-login) .pf-c-button.pf-m-secondary {
-    background: rgba(255, 255, 255, 0.08) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    color: white !important;
+    background: var(--ak-button-bg-secondary) !important;
+    backdrop-filter: var(--ak-glass-filter-soft) !important;
+    -webkit-backdrop-filter: var(--ak-glass-filter-soft) !important;
+    border: 1px solid var(--ak-button-border-secondary) !important;
+    color: var(--ak-color-text-on-glass) !important;
     font-weight: 500 !important;
     padding: 10px 24px !important;
-    border-radius: 14px !important;
-    transition: all 0.3s ease !important;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+    border-radius: var(--ak-control-radius) !important;
+    transition: var(--ak-transition-standard) !important;
+    box-shadow: var(--ak-button-shadow-secondary) !important;
     margin: 0 !important;
     /* Reset margins if inherited */
 }
 
 :host(ak-stage-user-login) .pf-c-button.pf-m-primary:hover,
 :host(ak-stage-user-login) .pf-c-button.pf-m-secondary:hover {
-    background: rgba(255, 255, 255, 0.2) !important;
+    background: var(--ak-button-bg-secondary-hover) !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2) !important;
-    border-color: rgba(255, 255, 255, 0.4) !important;
+    box-shadow: var(--ak-button-shadow-secondary-hover) !important;
+    border-color: var(--ak-button-border-hover) !important;
 }
 
 /* Remove colored pseudo-elements/reflections for Stay Connected */
@@ -396,7 +537,7 @@ ak-flow-executor.pf-c-login {
             transparent 100%);
     transition: left 0.6s ease;
     z-index: 1;
-    border-radius: 14px;
+    border-radius: var(--ak-control-radius);
 }
 
 :host(ak-stage-identification) .pf-c-button.pf-m-primary:hover::before {
@@ -432,13 +573,13 @@ ak-flow-executor.pf-c-login {
 /* Button 'No' / Secondary */
 :host(ak-stage-user-login) .pf-c-button.pf-m-secondary,
 :host(ak-stage-identification) .pf-c-button.pf-m-secondary {
-    background: rgba(220, 53, 69, 0.15) !important;
-    color: rgba(255, 255, 255, 0.9) !important;
-    border: 1.5px solid rgba(220, 53, 69, 0.3) !important;
+    background: var(--ak-color-danger-glass) !important;
+    color: var(--ak-color-text-on-glass-secondary) !important;
+    border: 1.5px solid var(--ak-color-danger-border) !important;
     box-shadow:
-        0 4px 15px rgba(220, 53, 69, 0.1),
+        0 4px 15px var(--ak-color-danger-shadow),
         0 2px 8px rgba(0, 0, 0, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+        var(--ak-glass-shadow-inset) !important;
 }
 
 /* Reflection effect 'No' */
@@ -456,7 +597,7 @@ ak-flow-executor.pf-c-login {
             transparent 100%);
     transition: left 0.6s ease;
     z-index: 1;
-    border-radius: 14px;
+    border-radius: var(--ak-control-radius);
 }
 
 :host(ak-stage-user-login) .pf-c-button.pf-m-secondary:hover::before,
@@ -466,14 +607,14 @@ ak-flow-executor.pf-c-login {
 
 :host(ak-stage-user-login) .pf-c-button.pf-m-secondary:hover,
 :host(ak-stage-identification) .pf-c-button.pf-m-secondary:hover {
-    background: rgba(220, 53, 69, 0.25) !important;
-    border-color: rgba(220, 53, 69, 0.45) !important;
-    color: white !important;
+    background: var(--ak-color-danger-glass-hover) !important;
+    border-color: var(--ak-color-danger-border-hover) !important;
+    color: var(--ak-color-text-on-glass) !important;
     transform: translateY(-1px) !important;
     box-shadow:
-        0 8px 25px rgba(220, 53, 69, 0.2),
+        0 8px 25px var(--ak-color-danger-shadow-hover),
         0 4px 12px rgba(0, 0, 0, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+        inset 0 1px 0 var(--ak-glass-highlight-strong) !important;
 }
 
 /* Z-index fix for text */
@@ -637,18 +778,18 @@ ak-flow-executor.pf-c-login {
     -webkit-appearance: none !important;
     width: 16px !important;
     height: 16px !important;
-    background: rgba(255, 255, 255, 0.08) !important;
-    border: 2px solid rgba(255, 255, 255, 0.3) !important;
-    border-radius: 5px !important;
+    background: var(--ak-glass-bg) !important;
+    border: 2px solid var(--ak-glass-border-strong) !important;
+    border-radius: var(--ak-radius-xs) !important;
     margin-right: 8px !important;
     position: relative !important;
     vertical-align: middle !important;
-    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
+    transition: var(--ak-transition-control) !important;
+    backdrop-filter: var(--ak-glass-filter-panel) !important;
+    -webkit-backdrop-filter: var(--ak-glass-filter-panel) !important;
     box-shadow:
         0 4px 15px rgba(0, 0, 0, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+        var(--ak-glass-shadow-inset) !important;
     cursor: pointer !important;
 }
 
@@ -660,12 +801,12 @@ ak-flow-executor.pf-c-login {
 :host(.pf-c-login) input[type="checkbox"]:checked,
 :host(.pf-c-login) input[id*="authentik-remember-me"]:checked,
 :host(.pf-c-login) input[name*="remember"]:checked {
-    background: rgba(102, 126, 234, 0.7) !important;
-    border-color: rgba(102, 126, 234, 0.8) !important;
+    background: var(--ak-color-focus-glass) !important;
+    border-color: var(--ak-color-focus-strong) !important;
     box-shadow:
         0 0 0 2px rgba(102, 126, 234, 0.2),
         0 6px 20px rgba(102, 126, 234, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+        inset 0 1px 0 var(--ak-glass-bg-hover) !important;
 }
 
 .pf-c-check__input:checked::after,
@@ -681,7 +822,7 @@ ak-flow-executor.pf-c-login {
     left: 50% !important;
     top: 50% !important;
     transform: translate(-50%, -50%) !important;
-    color: white !important;
+    color: var(--ak-color-text-on-glass) !important;
     font-size: 10px !important;
     font-weight: bold !important;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
@@ -689,7 +830,7 @@ ak-flow-executor.pf-c-login {
 
 .pf-c-check__label,
 .pf-c-switch__label {
-    color: rgba(255, 255, 255, 0.9) !important;
+    color: var(--ak-color-text-on-glass-secondary) !important;
     font-weight: 400 !important;
     font-size: 14px !important;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
@@ -742,7 +883,7 @@ ul.pf-c-list.pf-m-inline,
     left: 0 !important;
     width: 100% !important;
     height: 100% !important;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    background: var(--ak-color-background-hero) !important;
     background-image: var(--ak-flow-background) !important;
     background-size: cover !important;
     background-position: center !important;
@@ -767,16 +908,16 @@ ul.pf-c-list.pf-m-inline,
 .pf-c-login__main {
     box-sizing: border-box;
     /* Glass effect (merged from container) */
-    background-color: rgba(255, 255, 255, 0.03) !important;
+    background-color: var(--ak-glass-bg-subtle) !important;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E") !important;
-    backdrop-filter: blur(40px) saturate(130%) !important;
-    -webkit-backdrop-filter: blur(40px) saturate(130%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 24px !important;
+    backdrop-filter: var(--ak-glass-filter-login) !important;
+    -webkit-backdrop-filter: var(--ak-glass-filter-login) !important;
+    border: 1px solid var(--ak-glass-border-subtle) !important;
+    border-radius: var(--ak-radius-login) !important;
     box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 16px, rgba(255, 255, 255, 0.05) 0px 1px 0px inset !important;
+        var(--ak-glass-shadow-xl),
+        var(--ak-glass-shadow-inset) !important;
+    box-shadow: var(--ak-login-card-shadow) !important;
     padding: 45px !important;
     position: relative !important;
     z-index: 10 !important;
@@ -855,19 +996,19 @@ ak-loading-overlay {
 :host(ak-user-stage-prompt) .pf-c-title,
 :host(ak-stage-prompt) label,
 :host(ak-stage-prompt) .pf-c-title {
-    color: white !important;
+    color: var(--ak-color-text-on-glass) !important;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
 }
 
 /* Links in Login */
 .pf-c-login a {
-    color: rgba(255, 255, 255, 0.9) !important;
+    color: var(--ak-color-text-on-glass-secondary) !important;
     text-decoration: none !important;
-    transition: all 0.2s ease !important;
+    transition: var(--ak-transition-fast) !important;
 }
 
 .pf-c-login a:hover {
-    color: white !important;
+    color: var(--ak-color-text-on-glass) !important;
     text-shadow: 0 0 8px rgba(255, 255, 255, 0.6) !important;
     text-decoration: underline !important;
 }
@@ -896,33 +1037,33 @@ ak-loading-overlay {
 :host(ak-stage-prompt) .pf-c-form-control,
 :host(ak-stage-prompt) input,
 :host(ak-stage-prompt) select {
-    background-color: rgba(255, 255, 255, 0.06) !important;
-    border: 1.5px solid rgba(255, 255, 255, 0.2) !important;
-    border-radius: 14px !important;
+    background-color: var(--ak-input-bg) !important;
+    border: var(--ak-input-border) !important;
+    border-radius: var(--ak-control-radius) !important;
     padding: 10px 15px !important;
     font-size: 16px !important;
-    color: white !important;
+    color: var(--ak-color-text-on-glass) !important;
     height: auto !important;
     min-height: 40px !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    backdrop-filter: blur(20px) saturate(130%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(130%) !important;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    transition: all var(--ak-motion-duration-standard) var(--ak-motion-ease-material) !important;
+    backdrop-filter: var(--ak-glass-filter-control) !important;
+    -webkit-backdrop-filter: var(--ak-glass-filter-control) !important;
+    box-shadow: var(--ak-input-shadow) !important;
 }
 
 /* Ensure dropdown options are readable and select text is visible */
 :host(ak-form-element-horizontal) select,
 :host(ak-user-stage-prompt) select,
 :host(ak-stage-prompt) select {
-    color: white !important;
-    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: var(--ak-color-text-on-glass) !important;
+    background-color: var(--ak-glass-bg-raised) !important;
 }
 
 :host(ak-form-element-horizontal) select option,
 :host(ak-user-stage-prompt) select option,
 :host(ak-stage-prompt) select option {
-    background-color: #1f1f1f !important;
-    color: white !important;
+    background-color: var(--ak-select-option-bg) !important;
+    color: var(--ak-color-text-on-glass) !important;
     text-shadow: none !important;
 }
 
@@ -947,11 +1088,11 @@ ak-loading-overlay {
 :host(ak-stage-prompt) .pf-c-form-control:focus,
 :host(ak-stage-prompt) input:focus,
 :host(ak-stage-prompt) select:focus {
-    background-color: rgba(255, 255, 255, 0.08) !important;
-    border-color: rgba(102, 126, 234, 0.5) !important;
+    background-color: var(--ak-input-bg-focus) !important;
+    border-color: var(--ak-input-border-focus) !important;
     border-width: 1.5px !important;
     outline: none !important;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    box-shadow: var(--ak-input-shadow) !important;
 }
 
 /* Primary Button Login - Shadow DOM targeted */
@@ -974,17 +1115,17 @@ ak-loading-overlay {
 :host(ak-stage-prompt) .pf-c-button.pf-m-primary,
 /* FIX: Connect Button in User Settings */
 :host(ak-user-settings-source-oauth) .pf-c-button.pf-m-primary {
-    background: rgba(255, 255, 255, 0.15) !important;
-    color: white !important;
-    border: 1px solid rgba(255, 255, 255, 0.3) !important;
-    border-radius: 14px !important;
+    background: var(--ak-button-bg) !important;
+    color: var(--ak-color-text-on-glass) !important;
+    border: 1px solid var(--ak-button-border) !important;
+    border-radius: var(--ak-control-radius) !important;
     box-shadow:
         0 6px 20px rgba(0, 0, 0, 0.15),
-        0 2px 8px rgba(255, 255, 255, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
-    transition: all 0.3s ease !important;
+        0 2px 8px var(--ak-glass-highlight),
+        inset 0 1px 0 var(--ak-glass-bg-hover) !important;
+    backdrop-filter: var(--ak-glass-filter-panel) !important;
+    -webkit-backdrop-filter: var(--ak-glass-filter-panel) !important;
+    transition: var(--ak-transition-standard) !important;
     text-transform: none !important;
     font-weight: 600 !important;
     font-size: 16px !important;
@@ -999,13 +1140,13 @@ ak-loading-overlay {
 :host(ak-user-settings-source-oauth) .pf-c-button.pf-m-danger {
     background: rgba(220, 20, 60, 0.25) !important;
     /* Red tint */
-    color: white !important;
+    color: var(--ak-color-text-on-glass) !important;
     border: 1px solid rgba(255, 100, 100, 0.3) !important;
-    border-radius: 14px !important;
+    border-radius: var(--ak-control-radius) !important;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
-    transition: all 0.3s ease !important;
+    backdrop-filter: var(--ak-glass-filter-panel) !important;
+    -webkit-backdrop-filter: var(--ak-glass-filter-panel) !important;
+    transition: var(--ak-transition-standard) !important;
     font-weight: 600 !important;
     font-size: 14px !important;
     /* Slightly smaller than primary */
@@ -1018,7 +1159,7 @@ ak-loading-overlay {
     border-color: rgba(255, 100, 100, 0.6) !important;
     transform: translateY(-2px) !important;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
-    color: white !important;
+    color: var(--ak-color-text-on-glass) !important;
 }
 
 /* Secondary Button (Security Key, WebAuthn, etc.) - Glassmorphism */
@@ -1028,14 +1169,14 @@ ak-loading-overlay {
 :host(ak-stage-authenticator-validate-code) .pf-c-button.pf-m-secondary,
 :host(ak-stage-authenticator-webauthn) .pf-c-button.pf-m-secondary,
 :host(ak-flow-executor) .pf-c-button.pf-m-secondary {
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: white !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    border-radius: 14px !important;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
-    transition: all 0.3s ease !important;
+    background: var(--ak-button-bg-secondary) !important;
+    color: var(--ak-color-text-on-glass) !important;
+    border: 1px solid var(--ak-button-border-secondary) !important;
+    border-radius: var(--ak-control-radius) !important;
+    box-shadow: var(--ak-glass-shadow-sm) !important;
+    backdrop-filter: var(--ak-glass-filter-panel) !important;
+    -webkit-backdrop-filter: var(--ak-glass-filter-panel) !important;
+    transition: var(--ak-transition-standard) !important;
     font-weight: 500 !important;
     margin-top: 10px !important;
     display: block !important;
@@ -1049,12 +1190,12 @@ ak-loading-overlay {
 :host(ak-stage-authenticator-validate-code) .pf-c-button.pf-m-secondary:hover,
 :host(ak-stage-authenticator-webauthn) .pf-c-button.pf-m-secondary:hover,
 :host(ak-flow-executor) .pf-c-button.pf-m-secondary:hover {
-    background: rgba(255, 255, 255, 0.15) !important;
-    border-color: rgba(255, 255, 255, 0.4) !important;
+    background: var(--ak-button-bg) !important;
+    border-color: var(--ak-button-border-hover) !important;
     transform: translateY(-2px) !important;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
-    color: white !important;
-    color: white !important;
+    color: var(--ak-color-text-on-glass) !important;
+    color: var(--ak-color-text-on-glass) !important;
 }
 
 /* KEY ICON & GLITCH FIX */
@@ -1096,13 +1237,13 @@ ak-loading-overlay {
 :host(ak-stage-authenticator-static) .pf-c-button.pf-m-primary:hover,
 :host(ak-stage-prompt) .pf-c-button.pf-m-primary:hover,
 :host(ak-user-settings-source-oauth) .pf-c-button.pf-m-primary:hover {
-    background: rgba(255, 255, 255, 0.25) !important;
-    border-color: rgba(255, 255, 255, 0.4) !important;
+    background: var(--ak-button-bg-hover) !important;
+    border-color: var(--ak-button-border-hover) !important;
     transform: translateY(-2px) !important;
     box-shadow:
         0 10px 30px rgba(0, 0, 0, 0.2),
-        0 4px 12px rgba(255, 255, 255, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+        0 4px 12px var(--ak-glass-highlight-strong),
+        inset 0 1px 0 var(--ak-glass-bg-hover-strong) !important;
 }
 
 /* Remove default PatternFly after element on buttons inside specific hosts */
@@ -1178,15 +1319,13 @@ ak-loading-overlay {
 :host(ak-user-settings-source) .pf-c-card {
     position: relative;
     overflow: hidden;
-    border-radius: 20px !important;
-    background: rgba(255, 255, 255, 0.05) !important;
-    backdrop-filter: blur(20px) saturate(130%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(130%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
-    transition: all 0.3s ease-in-out !important;
-    box-shadow:
-        0 4px 16px rgba(0, 0, 0, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    border-radius: var(--ak-radius-xl) !important;
+    background: var(--ak-card-bg) !important;
+    backdrop-filter: var(--ak-glass-filter-card) !important;
+    -webkit-backdrop-filter: var(--ak-glass-filter-card) !important;
+    border: 1px solid var(--ak-card-border) !important;
+    transition: all var(--ak-motion-duration-standard) var(--ak-motion-ease-in-out) !important;
+    box-shadow: var(--ak-card-shadow) !important;
 }
 
 .pf-c-card.pf-m-compact:hover,
@@ -1194,10 +1333,8 @@ ak-loading-overlay {
 :host(ak-user-settings-flow-executor) .pf-c-card:hover,
 :host(ak-user-settings-password) .pf-c-card:hover {
     transform: translateY(-3px) scale(1.01) !important;
-    box-shadow:
-        0 8px 32px rgba(102, 126, 234, 0.25),
-        0 4px 12px rgba(118, 75, 162, 0.2) !important;
-    border-color: rgba(102, 126, 234, 0.4) !important;
+    box-shadow: var(--ak-card-shadow-hover) !important;
+    border-color: var(--ak-card-border-hover) !important;
 }
 
 /* User Settings Tabs - Shadow DOM */
@@ -1459,19 +1596,19 @@ ak-loading-overlay {
 
 /* Button 'Yes' / Primary */
 :host(ak-stage-identification) .pf-c-button.pf-m-primary {
-    background: rgba(40, 167, 69, 0.25) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
-    border: 1.5px solid rgba(40, 167, 69, 0.4) !important;
-    color: white !important;
+    background: var(--ak-action-confirm-bg) !important;
+    backdrop-filter: var(--ak-glass-filter-soft) !important;
+    -webkit-backdrop-filter: var(--ak-glass-filter-soft) !important;
+    border: 1.5px solid var(--ak-action-confirm-border) !important;
+    color: var(--ak-color-text-on-glass) !important;
     font-weight: 600 !important;
     padding: 10px 24px !important;
-    border-radius: 14px !important;
+    border-radius: var(--ak-control-radius) !important;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
     box-shadow:
-        0 4px 15px rgba(40, 167, 69, 0.15),
+        0 4px 15px var(--ak-action-confirm-shadow),
         0 2px 8px rgba(0, 0, 0, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+        inset 0 1px 0 var(--ak-glass-highlight-strong) !important;
     position: relative !important;
     overflow: hidden !important;
     margin-top: 4px !important;
@@ -1509,18 +1646,18 @@ ak-loading-overlay {
 /* ===== DASHBOARD CARDS ===== */
 
 :host(ak-library-impl) .pf-c-card.pf-m-hoverable {
-    background: rgba(255, 255, 255, 0.08) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    backdrop-filter: blur(10px) !important;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    border-radius: 20px !important;
+    background: var(--ak-dashboard-card-bg) !important;
+    border: 1px solid var(--ak-glass-border-subtle) !important;
+    backdrop-filter: var(--ak-glass-filter-soft) !important;
+    transition: all var(--ak-motion-duration-fast) var(--ak-motion-ease-material) !important;
+    border-radius: var(--ak-radius-xl) !important;
 }
 
 :host(ak-library-impl) .pf-c-card.pf-m-hoverable:hover {
-    background: rgba(255, 255, 255, 0.15) !important;
+    background: var(--ak-card-bg-hover) !important;
     transform: translateY(-4px) !important;
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
-    border-color: rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 var(--ak-glass-highlight-strong) !important;
+    border-color: var(--ak-glass-bg-hover-strong) !important;
 }
 
 /* Remove PatternFly default hover flash/border */
@@ -1536,8 +1673,8 @@ ak-loading-overlay {
 
 :host(ak-library-impl) .pf-c-card__title,
 :host(ak-library-impl) .pf-c-card__body {
-    color: white !important;
-    color: white !important;
+    color: var(--ak-color-text-on-glass) !important;
+    color: var(--ak-color-text-on-glass) !important;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
 }
 
@@ -2089,7 +2226,7 @@ ak-app-icon::part(icon image) {
         bottom: -10px !important;
         width: calc(100vw + 20px) !important;
         height: calc(100vh + 20px) !important;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        background: var(--ak-color-background-hero) !important;
         background-image: var(--ak-flow-background) !important;
         background-size: cover !important;
         background-position: center !important;
